@@ -67,7 +67,7 @@ export default function CookieNotice() {
           color: ${light ? "#697386" : "#9096A3"};
         }
         .kma-cookie-notice-text a {
-          color: ${light ? "#533AFD" : "#7C6BFF"};
+          color: ${light ? "#533AFD" : "#2b59ff"};
           text-decoration: underline;
           text-underline-offset: 2px;
         }
@@ -78,7 +78,7 @@ export default function CookieNotice() {
         .kma-cookie-notice-btn {
           display: inline-flex;
           align-items: center;
-          background: ${light ? "#533AFD" : "#7C6BFF"};
+          background: ${light ? "#533AFD" : "#2b59ff"};
           color: #fff;
           padding: 10px 20px;
           border-radius: 999px;

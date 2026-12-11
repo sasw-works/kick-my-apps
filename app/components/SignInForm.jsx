@@ -99,7 +99,7 @@ export default function SignInForm({ callbackUrl = "/console", onJoinFree }) {
         .signin-code-input { text-align: center; font-size: 20px; letter-spacing: 0.3em; font-weight: 600; }
         .signin-submit {
           width: 100%; height: 57px; margin-top: 30px; display: flex; align-items: center; justify-content: center; gap: 8px;
-          background: var(--blue-100); color: #FFFFFF;
+          background: ${light ? "var(--blue-100)" : "#2b59ff"}; color: #FFFFFF;
           border: none; border-radius: 999px; font-size: 14.5px; font-weight: 700; cursor: pointer;
         }
         .signin-submit:disabled { opacity: 0.4; cursor: not-allowed; }

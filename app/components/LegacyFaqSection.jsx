@@ -83,9 +83,9 @@ export default function LegacyFaqSection() {
         .faq-toggle {
           width: 48px; height: 48px; border-radius: 50%; flex-shrink: 0;
           display: flex; align-items: center; justify-content: center;
-          background: var(--ink-3); transition: background 0.2s ease, transform 0.3s ease;
+          background: var(--surface); transition: background 0.2s ease, transform 0.3s ease;
         }
-        .faq-toggle-open { background: #533AFE; transform: rotate(180deg); }
+        .faq-toggle-open { background: var(--blue-100); transform: rotate(180deg); }
         .faq-a-wrap {
           display: grid;
           grid-template-rows: 0fr;
@@ -102,7 +102,7 @@ export default function LegacyFaqSection() {
         .faq-support-btn {
           display: flex; align-items: center; justify-content: center;
           width: fit-content; height: 56px; margin: 0 auto;
-          background: #533AFE; color: #FFFFFF;
+          background: var(--blue-100); color: #FFFFFF;
           font-family: var(--font-inter), sans-serif;
           font-weight: 400; font-size: var(--fs-18); letter-spacing: var(--ls-body);
           padding: 0 32px; border-radius: 999px; border: none; cursor: pointer;

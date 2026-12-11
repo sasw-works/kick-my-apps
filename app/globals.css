@@ -16,7 +16,7 @@
   --foreground: var(--chalk);
 
   /* KMA Dark (Figma 4071:2) */
-  --kma-dark-ink: #1e1e1e;
+  --kma-dark-ink: #0d1117; /* Figma 4274:1069 page background */
   --blue-100: #533afe; /* brand accent — matches the FAQ section's purple (was #2b59ff blue) */
   --glass-bg: rgba(255, 255, 255, 0.6); /* light-mode glass pill; dark value lives in html.dark below */
   --glass-border: #C7CFDB;
@@ -43,7 +43,8 @@ html.dark,
   --chalk: #F5F3EE;
   --muted: #9096A3;
   --kick: #FF5A42;
-  --brand: #7C6BFF;
+  --brand: #2b59ff;
+  --blue-100: #2b59ff; /* Figma accent in dark mode (light mode keeps the purple above) */
   --yellow: #FFC93C;
   --teal: #2DD4BF;
   --shadow: none;
@@ -52,9 +53,15 @@ html.dark,
   --glass-border: #395c77;
 }
 
-/* Home route only, until every section is migrated to the new design. */
+/* Home route only, until every section is migrated to the new design.
+   Palette measured from Figma "KMA Dark" 4274:1069: page #0d1117, cards #15181e, inner boxes #1c2026 / #23262c, accent #2b59ff. */
 .kma-dark {
   --ink: var(--kma-dark-ink);
+  --surface: #15181e;
+  --ink-2: #1c2026;
+  --ink-3: #23262c;
+  --brand: #2b59ff;
+  --blue-100: #2b59ff;
   --chalk: #ffffff;
   --muted: #a1a1aa;
   --background: var(--ink);

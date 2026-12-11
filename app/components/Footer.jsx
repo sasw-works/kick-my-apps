@@ -13,9 +13,9 @@ export default function Footer() {
       <style>{`
         /* Figma "Footer" 4161:1144 — the copyright/links row beneath the closing CTA banner. */
         .kma-footer {
-          background: #18181b;
+          background: #0d1117;
           font-family: var(--font-inter), sans-serif;
-          border-top: 1px solid #484848;
+          border-top: 1px solid rgba(255, 255, 255, 0.06);
           padding: 40px 24px;
         }
         .kma-footer-inner {

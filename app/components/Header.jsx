@@ -445,10 +445,10 @@ export default function Header() {
           transition: background 0.15s ease;
         }
         .kma-navdrop-item-title { font-size: 14px; font-weight: 600; color: var(--chalk); transition: color 0.15s ease; }
-        .kma-navdrop-item:hover .kma-navdrop-item-title { color: #533AFE; }
+        .kma-navdrop-item:hover .kma-navdrop-item-title { color: var(--blue-100); }
         .kma-navdrop-item::after {
           content: ""; position: absolute; left: 12px; right: 12px; bottom: 4px; height: 1px;
-          background: linear-gradient(90deg, #533AFE, #A78BFA);
+          background: linear-gradient(90deg, var(--blue-100), #A78BFA);
           transform: scaleX(0); transform-origin: left;
           transition: transform 0.28s cubic-bezier(0.34, 1.56, 0.64, 1);
         }

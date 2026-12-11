@@ -151,13 +151,13 @@ export default function FeaturesSection() {
         boxBg: "#f9f9f9", boxBorder: "#e3e8f0", inputBorder: "#d9dee5",
       }
     : {
-        pageBg: "#1f1f1f",
-        pillBg: "#262626", pillBorder: "#484848", pillText: "#d8d8d8",
+        pageBg: "#0d1117",
+        pillBg: "#15181e", pillBorder: "transparent", pillText: "#d8d8d8",
         h2: "#ffffff", sub: "#a1a1aa",
-        cardBg: "#262626", cardBorder: "#484848",
+        cardBg: "#15181e", cardBorder: "transparent",
         cardTitle: "#ffffff", cardBody: "#a1a1a1",
         label: "#ffffff", muted: "#a1a1a1", fieldLabel: "#606060",
-        boxBg: "#303030", boxBorder: "#484848", inputBorder: "#484848",
+        boxBg: "#1c2026", boxBorder: "transparent", inputBorder: "#2b2f39",
       };
 
   return (

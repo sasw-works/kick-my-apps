@@ -105,7 +105,7 @@ export default function AudienceSection() {
   const light = theme === "light";
   const c = light
     ? { cardBg: "#eff1f4", cardBorder: "transparent", iconBg: "#f7f8fa", iconBorder: "#e3e8f0", title: "#1a2b3b", body: "#757e90" }
-    : { cardBg: "#262626", cardBorder: "#484848", iconBg: "#303030", iconBorder: "#606060", title: "#ffffff", body: "#a1a1a1" };
+    : { cardBg: "#15181e", cardBorder: "transparent", iconBg: "#1c2026", iconBorder: "transparent", title: "#ffffff", body: "#a1a1a1" };
   return (
     <section className="kma-audience" aria-label="Who it's for">
       <style>{`

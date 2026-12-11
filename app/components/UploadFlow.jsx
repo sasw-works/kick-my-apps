@@ -322,7 +322,7 @@ export default function UploadFlow({ onAnalyze, analyzing, errorMessage, onViewH
         }
         .submit-circle.submit-circle-analyzing,
         .submit-circle.submit-circle-analyzing:disabled {
-          background: #533AFE;
+          background: var(--blue-100);
           cursor: default;
         }
 

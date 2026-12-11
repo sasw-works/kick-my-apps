@@ -570,7 +570,7 @@ export default function MarketingSections() {
         .mkt-rating-dist-row { display: flex; align-items: center; gap: 8px; }
         .mkt-rating-dist-label { font-size: 11px; color: var(--muted); width: 20px; flex-shrink: 0; font-family: var(--font-mono); }
         .mkt-rating-dist-bar { flex: 1; height: 6px; border-radius: 4px; background: var(--ink-3); overflow: hidden; }
-        .mkt-rating-dist-fill { height: 100%; background: #533AFE; border-radius: 4px; }
+        .mkt-rating-dist-fill { height: 100%; background: var(--blue-100); border-radius: 4px; }
         .mkt-rating-dist-pct { font-size: 11px; color: var(--muted); width: 32px; text-align: right; font-family: var(--font-mono); }
 
         .mkt-spin-slow { animation: spin-slow 3s linear infinite; }
@@ -594,7 +594,7 @@ export default function MarketingSections() {
           50% { transform: scale(1.25); }
         }
         .mkt-review-card { background: var(--ink); border-radius: 8px; padding: 12px 12px; }
-        .mkt-review-stars { color: #533AFE; font-size: 11px; margin-bottom: 4px; }
+        .mkt-review-stars { color: var(--blue-100); font-size: 11px; margin-bottom: 4px; }
         .mkt-review-title { font-size: 12px; font-weight: 600; color: var(--chalk); }
         .mkt-review-body { font-size: 12px; color: var(--muted); margin-top: 2px; }
 
@@ -729,7 +729,7 @@ export default function MarketingSections() {
         /* Figma "Footer" 4161:1144 — the CTA banner half; the copyright/links row below it
            is the sitewide <Footer/> that AppFlow already renders right after this component. */
         .mkt-closing-cta {
-          background: #18181b; padding: 100px 24px 80px; margin-top: 90px;
+          background: radial-gradient(ellipse 60% 75% at 50% 45%, #102532 0%, #0d1117 100%); padding: 100px 24px 80px; margin-top: 90px;
           display: flex; flex-direction: column; align-items: center; text-align: center;
         }
         .mkt-closing-logo { margin-bottom: 47px; }

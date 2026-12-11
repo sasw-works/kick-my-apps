@@ -40,7 +40,7 @@ export default function VideoFeatureGrid() {
         .mkt-grid-dark-wrap {
           width: 100vw; position: relative; left: 50%; right: 50%;
           margin-left: -50vw; margin-right: -50vw; box-sizing: border-box;
-          background: #030B25; padding: 0 0 0 48px; margin-top: 90px;
+          background: #18181b; padding: 0 0 0 48px; margin-top: 90px;
           overflow: hidden;
         }
         .mkt-grid-dark-video {
@@ -106,7 +106,7 @@ export default function VideoFeatureGrid() {
           <div className="mkt-grid-dark-row">
             <div className="mkt-grid-dark-title" />
             {ALL_FEATURES.slice(0, 3).map((f) => (
-              <div className="mkt-grid-dark-cell" key={f.title} style={{ "--cell-fill": "#533AFE" }}>
+              <div className="mkt-grid-dark-cell" key={f.title} style={{ "--cell-fill": "var(--blue-100)" }}>
                 <div className="mkt-grid-dark-fill" style={f.bgImage ? { backgroundImage: `url(${f.bgImage})` } : undefined} />
                 <div className="mkt-grid-dark-content">
                   <div className="mkt-grid-dark-headline">{f.title}</div>
@@ -118,7 +118,7 @@ export default function VideoFeatureGrid() {
           <div className="mkt-grid-dark-row">
             <div className="mkt-grid-dark-spacer mkt-grid-dark-spacer-md" />
             {ALL_FEATURES.slice(3, 7).map((f) => (
-              <div className="mkt-grid-dark-cell" key={f.title} style={{ "--cell-fill": "#533AFE" }}>
+              <div className="mkt-grid-dark-cell" key={f.title} style={{ "--cell-fill": "var(--blue-100)" }}>
                 <div className="mkt-grid-dark-fill" style={f.bgImage ? { backgroundImage: `url(${f.bgImage})` } : undefined} />
                 <div className="mkt-grid-dark-content">
                   <div className="mkt-grid-dark-headline">{f.title}</div>
@@ -130,7 +130,7 @@ export default function VideoFeatureGrid() {
           <div className="mkt-grid-dark-row">
             <div className="mkt-grid-dark-spacer mkt-grid-dark-spacer-sm" />
             {ALL_FEATURES.slice(7, 12).map((f) => (
-              <div className="mkt-grid-dark-cell" key={f.title} style={{ "--cell-fill": "#533AFE" }}>
+              <div className="mkt-grid-dark-cell" key={f.title} style={{ "--cell-fill": "var(--blue-100)" }}>
                 <div className="mkt-grid-dark-fill" style={f.bgImage ? { backgroundImage: `url(${f.bgImage})` } : undefined} />
                 <div className="mkt-grid-dark-content">
                   <div className="mkt-grid-dark-headline">{f.title}</div>
