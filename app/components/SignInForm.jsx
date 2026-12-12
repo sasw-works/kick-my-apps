@@ -29,7 +29,7 @@ export default function SignInForm({ callbackUrl = "/console", onJoinFree }) {
 
   const c = light
     ? { card: "#FFFFFF", border: "#E3E8EF", input: "#F6F8FA", title: "#1A2B3B", sub: "#697386", divider: "#E3E8EF" }
-    : { card: "#17181F", border: "#2A2C36", input: "#22232C", title: "#FFFFFF", sub: "#A1A1AA", divider: "#2A2C36" };
+    : { card: "#1c2026", border: "#2b2f39", input: "#1c2026", title: "#FFFFFF", sub: "#A1A1AA", divider: "#2b2f39" };
 
   async function handleSendCode(e) {
     e.preventDefault();
@@ -83,7 +83,7 @@ export default function SignInForm({ callbackUrl = "/console", onJoinFree }) {
           font-size: 14.5px; font-weight: 600; color: ${c.title}; cursor: pointer;
           transition: background 0.15s ease;
         }
-        .signin-google:hover { background: ${light ? "#F6F8FA" : "#1f2029"}; }
+        .signin-google:hover { background: ${light ? "#F6F8FA" : "#23262c"}; }
         .signin-divider { display: flex; align-items: center; gap: 16px; width: 100%; margin: 50px 0; }
         .signin-divider::before, .signin-divider::after { content: ""; flex: 1; height: 1px; background: ${c.divider}; }
         .signin-divider span { font-size: 11px; font-weight: 600; letter-spacing: 0.04em; color: ${c.sub}; }

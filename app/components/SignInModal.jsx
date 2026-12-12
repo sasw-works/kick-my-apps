@@ -44,7 +44,7 @@ export default function SignInModal() {
 
   const c = light
     ? { panel: "#FFFFFF", sub: "#697386", title: "#1A2B3B", border: "#E3E8EF" }
-    : { panel: "#141416", sub: "#A1A1AA", title: "#FFFFFF", border: "#2A2C36" };
+    : { panel: "#15181e", sub: "#A1A1AA", title: "#FFFFFF", border: "#2b2f39" };
 
   return (
     <>

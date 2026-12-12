@@ -700,7 +700,7 @@ export default function KickMyAppsHealthReport({ data, appLabel = "Your App", on
         .panel-divider { height: 1px; background: var(--ink-3); margin-bottom: 16px; }
 
         /* Figma 4271:568: big round app icon + 48px title, then one row of five equal 58px pills. */
-        .rh-head { margin-bottom: 18px; } /* + the 32px gap of .kma-main = the 50px of the design */
+        .rh-head { margin-bottom: 18px; padding-right: 160px; } /* + the 32px gap of .kma-main = the 50px of the design; right padding keeps a long title clear of the bell + theme icons */
         .rh-app { display: flex; align-items: center; gap: 20px; min-width: 0; }
         .kma-toolbar-app-icon { width: 82px; height: 82px; border-radius: 50%; object-fit: cover; flex-shrink: 0; }
         .kma-toolbar-app-icon-fallback {
@@ -729,7 +729,15 @@ export default function KickMyAppsHealthReport({ data, appLabel = "Your App", on
           -webkit-mask: url(/console/back-arrow.svg) center / 11.4px 11.4px no-repeat; mask: url(/console/back-arrow.svg) center / 11.4px 11.4px no-repeat;
           transform: rotate(45deg);
         }
+        @media (min-width: 901px) and (max-width: 1250px) {
+          .rh-actions { gap: 10px; }
+          .rh-btn { gap: 12px; padding: 0 10px; font-size: 14px; }
+        }
+        @media (min-width: 901px) and (max-width: 1200px) {
+          .rh-actions { grid-auto-flow: row; grid-template-columns: repeat(3, minmax(0, 1fr)); grid-auto-columns: auto; }
+        }
         @media (max-width: 900px) {
+          .rh-head { padding-right: 0; }
           .rh-head, .rh-actions { margin-bottom: 0; }
           .rh-app { gap: 14px; }
           .kma-toolbar-app-icon { width: 56px; height: 56px; }
