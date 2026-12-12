@@ -1,12 +1,14 @@
-import http.client, json, subprocess, urllib.parse, sys
+import http.client, json, subprocess, urllib.parse, sys, threading, time, os, signal
+from http.server import BaseHTTPRequestHandler, HTTPServer
 
+PORT=3113; FAKE_PORT=3998
 PG=["psql","-h","127.0.0.1","-U","kma","-d","kma_test","-tA","-v","ON_ERROR_STOP=1"]
 def psql(q):
     r=subprocess.run(PG+["-c",q],capture_output=True,text=True,env={"PGPASSWORD":"kma","PATH":"/usr/bin:/bin"})
     if r.returncode: raise RuntimeError(r.stderr)
     out=r.stdout.strip().splitlines(); return out[0] if out else ""
 def req(m,p,cookie=None,body=None):
-    c=http.client.HTTPConnection("localhost",3111,timeout=40); h={}; d=None
+    c=http.client.HTTPConnection("localhost",PORT,timeout=40); h={}; d=None
     if cookie:h["Cookie"]=cookie
     if body is not None: d=json.dumps(body); h["content-type"]="application/json"
     c.request(m,p,body=d,headers=h); r=c.getresponse(); t=r.read().decode("utf-8","ignore"); c.close()
@@ -16,11 +18,11 @@ def req(m,p,cookie=None,body=None):
 def signin(email,code="123456"):
     psql("""CREATE TABLE IF NOT EXISTS email_codes (email TEXT PRIMARY KEY, code TEXT NOT NULL, expires_at TIMESTAMPTZ NOT NULL, attempts INTEGER NOT NULL DEFAULT 0)""")
     psql(f"INSERT INTO email_codes VALUES ('{email}','123456',now()+interval '10 min',0) ON CONFLICT (email) DO UPDATE SET code='123456',expires_at=now()+interval '10 min',attempts=0")
-    c=http.client.HTTPConnection("localhost",3111,timeout=20); c.request("GET","/api/auth/csrf"); r=c.getresponse()
+    c=http.client.HTTPConnection("localhost",PORT,timeout=20); c.request("GET","/api/auth/csrf"); r=c.getresponse()
     js=json.loads(r.read().decode()); ck=r.msg.get_all("Set-Cookie") or []; c.close()
     cc=next(x.split(";")[0] for x in ck if x.startswith("authjs.csrf-token"))
-    c=http.client.HTTPConnection("localhost",3111,timeout=20)
-    b=urllib.parse.urlencode({"csrfToken":js["csrfToken"],"email":email,"code":code,"callbackUrl":"http://localhost:3111/console","json":"true"})
+    c=http.client.HTTPConnection("localhost",PORT,timeout=20)
+    b=urllib.parse.urlencode({"csrfToken":js["csrfToken"],"email":email,"code":code,"callbackUrl":"http://localhost:%d/console"%PORT+"","json":"true"})
     c.request("POST","/api/auth/callback/email-code",body=b,headers={"Cookie":cc,"content-type":"application/x-www-form-urlencoded"})
     r=c.getresponse(); r.read(); ck2=r.msg.get_all("Set-Cookie") or []; c.close()
     return next((x.split(";")[0] for x in ck2 if x.startswith("authjs.session-token")),None)
@@ -30,8 +32,34 @@ def check(n,c,d=""):
     if c: P+=1; print(f"  ok   {n}")
     else: F+=1; print(f"  FAIL {n}   {d}")
 
-# Talks to the real Google Play and App Store: real apps, real lookups (like pulse_kinds_test.py).
+# Talks to stand-ins, never the real stores: Google Play through tests/integration/fixtures/gplay-stub.mjs
+# (PLAY_SCRAPER_MODULE) and Apple through a small local server (ITUNES_API_BASE). Starts its own app server.
 SPOTIFY="com.spotify.music"; NETFLIX="com.netflix.mediaclient"; INSTAGRAM="389801252"
+def itunes_app(i,name): return {"trackId":int(i),"trackName":name,"sellerName":name+" Inc","artworkUrl100":"https://example.test/i.png","trackViewUrl":f"https://apps.apple.com/us/app/x/id{i}?uo=4","version":"1.0","averageUserRating":4.5,"userRatingCount":5000,"currentVersionReleaseDate":"2026-11-01T10:00:00Z","releaseNotes":"notes","formattedPrice":"Free"}
+class Fake(BaseHTTPRequestHandler):
+    def log_message(self,*a): pass
+    def do_GET(self):
+        u=urllib.parse.urlparse(self.path); q=urllib.parse.parse_qs(u.query); out=None
+        if u.path=="/search": out={"results":[itunes_app(324684580,"Spotify")]}
+        elif u.path=="/lookup": out={"results":[itunes_app(q["id"][0],"Instagram")] if q.get("id",[""])[0]==INSTAGRAM else []}
+        elif "/rss/customerreviews/" in u.path:
+            out={"feed":{"entry":[{"id":{"label":f"r{i}"},"im:rating":{"label":str(i%5+1)},"title":{"label":"t"},"content":{"label":f"Apple review {i}"},"updated":{"label":f"2026-11-{i+1:02d}T10:00:00-07:00"},"im:version":{"label":"1.0"}} for i in range(12)]}}
+        body=json.dumps(out if out is not None else {}).encode()
+        self.send_response(200 if out is not None else 404); self.send_header("content-type","application/json"); self.send_header("content-length",str(len(body))); self.end_headers(); self.wfile.write(body)
+fake=HTTPServer(("127.0.0.1",FAKE_PORT),Fake); threading.Thread(target=fake.serve_forever,daemon=True).start()
+HERE=os.path.dirname(os.path.abspath(__file__))
+env=dict(os.environ); env.update({"POSTGRES_URL":"postgres://kma:kma@127.0.0.1:5432/kma_test","AUTH_SECRET":"test-secret-for-sandbox","AUTH_TRUST_HOST":"true","ADMIN_EMAILS":"admin@x.com","CRON_SECRET":"test-cron-secret","ITUNES_API_BASE":f"http://127.0.0.1:{FAKE_PORT}","PLAY_SCRAPER_MODULE":os.path.join(HERE,"fixtures","gplay-stub.mjs")})
+proc=subprocess.Popen(["npx","next","start","-p",str(PORT)],env=env,stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL,preexec_fn=os.setsid)
+import atexit
+def _stop():
+    try: os.killpg(os.getpgid(proc.pid),signal.SIGTERM)
+    except Exception: pass
+atexit.register(_stop)
+for _ in range(60):
+    try:
+        c=http.client.HTTPConnection("localhost",PORT,timeout=2); c.request("GET","/api/auth/csrf"); c.getresponse().read(); c.close(); break
+    except Exception: time.sleep(1)
+else: raise RuntimeError("server didn't start")
 for t in ["pulse_alerts","pulse_reviews","pulse_snapshots","pulse_monitors","rate_limits","email_codes","users","accounts","sessions"]:
     try: psql(f"TRUNCATE {t} RESTART IDENTITY CASCADE")
     except Exception: pass

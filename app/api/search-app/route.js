@@ -27,7 +27,8 @@ export async function GET(req) {
   const store = ["appstore", "play", "all"].includes(storeParam) ? storeParam : "appstore";
 
   const searchAppStore = async () => {
-    const url = `https://itunes.apple.com/search?term=${encodeURIComponent(
+    const base = (process.env.ITUNES_API_BASE || "https://itunes.apple.com").replace(/\/$/, "");
+    const url = `${base}/search?term=${encodeURIComponent(
       term
     )}&entity=software&country=${encodeURIComponent(country)}&limit=8`;
     const res = await fetch(url);

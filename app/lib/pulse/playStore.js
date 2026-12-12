@@ -1,4 +1,5 @@
 import { createHash } from "node:crypto";
+import { pathToFileURL } from "node:url";
 
 // Google Play. Unlike the App Store, Google has no public review feed and no free lookup API, so
 // this goes through the open-source `google-play-scraper` package, which reads the same pages and
@@ -51,6 +52,13 @@ function withTimeout(promise, ms) {
 }
 
 async function scraper() {
+  // PLAY_SCRAPER_MODULE exists only so tests can swap in a local stand-in (an absolute path to a
+  // module with the same app / reviews / search / sort surface), so they never depend on Google.
+  const stub = process.env.PLAY_SCRAPER_MODULE;
+  if (stub) {
+    const mod = await import(/* webpackIgnore: true */ /* turbopackIgnore: true */ pathToFileURL(stub).href);
+    return mod.default || mod;
+  }
   const mod = await import("google-play-scraper");
   return mod.default || mod;
 }

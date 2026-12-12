@@ -46,6 +46,9 @@ export const countryFromStoreUrl = (url) =>
 
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
+// ITUNES_API_BASE exists only so tests can point this at a local stand-in; it defaults to Apple.
+const itunes = () => (process.env.ITUNES_API_BASE || "https://itunes.apple.com").replace(/\/$/, "");
+
 async function getJson(url, timeoutMs = DEFAULT_TIMEOUT_MS) {
   const res = await fetch(url, { headers: { "User-Agent": UA }, signal: AbortSignal.timeout(timeoutMs) });
   if (!res.ok) throw new Error(`HTTP ${res.status}`);
@@ -56,7 +59,7 @@ async function getJson(url, timeoutMs = DEFAULT_TIMEOUT_MS) {
 export async function lookupApp(appId, country) {
   if (isPlayId(appId)) return lookupPlayApp(appId, country);
   try {
-    const data = await getJson(`https://itunes.apple.com/lookup?id=${appId}&country=${country}&entity=software`);
+    const data = await getJson(`${itunes()}/lookup?id=${appId}&country=${country}&entity=software`);
     const r = (data.results || []).find((x) => String(x.trackId) === String(appId));
     if (!r) return { ok: false, reason: "not_found" };
     return {
@@ -113,7 +116,7 @@ export async function fetchRecentReviews(appId, country, { attempts = 1 } = {}) 
   if (isPlayId(appId)) return fetchRecentPlayReviews(appId, country, { attempts });
   for (let i = 0; i < attempts; i++) {
     try {
-      const data = await getJson(`https://itunes.apple.com/${country}/rss/customerreviews/id=${appId}/sortby=mostrecent/json`);
+      const data = await getJson(`${itunes()}/${country}/rss/customerreviews/id=${appId}/sortby=mostrecent/json`);
       const entries = [].concat(data?.feed?.entry ?? []).filter((e) => e && e["im:rating"]);
       if (entries.length > 0) return { ok: true, reviews: entries.slice(0, 50).map(parseEntry) };
     } catch {

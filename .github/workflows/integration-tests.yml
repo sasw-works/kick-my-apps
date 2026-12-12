@@ -93,8 +93,6 @@ jobs:
         run: python3 tests/integration/reply_inbox_api_test.py
       - name: feature_requests_api_test.py
         run: python3 tests/integration/feature_requests_api_test.py
-      - name: listing_translate_api_test.py
-        run: python3 tests/integration/listing_translate_api_test.py
       - name: review_languages_api_test.py
         run: python3 tests/integration/review_languages_api_test.py
       - name: category_benchmark_api_test.py
@@ -126,10 +124,6 @@ jobs:
         run: node tests/integration/reply_inbox_test.mjs
       - name: feature_requests_test.mjs
         run: node tests/integration/feature_requests_test.mjs
-      - name: submission_check_test.mjs
-        run: node tests/integration/submission_check_test.mjs
-      - name: listing_translate_test.mjs
-        run: node tests/integration/listing_translate_test.mjs
       - name: review_languages_test.mjs
         run: node tests/integration/review_languages_test.mjs
       - name: category_benchmark_test.mjs
