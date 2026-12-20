@@ -186,7 +186,7 @@ export default function FeaturesSection() {
         .kf-flexc { display: flex; align-items: center; justify-content: center; container-type: size; }
 
         /* headline: pill 274x47 -> h2 48/63 -> sub */
-        .kf-headline { display: flex; flex-direction: column; align-items: flex-start; gap: 24px; width: 100%; }
+        .kf-headline { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 24px; width: 100%; }
         .kf-pill {
           box-sizing: border-box; width: fit-content; height: 47px; padding: 16px 24px;
           display: flex; align-items: center; gap: 10px;
@@ -207,7 +207,7 @@ export default function FeaturesSection() {
           -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; color: transparent;
         }
         .kf-sub { margin: 0; font-size: var(--fs-18); font-weight: 400; white-space: nowrap; }
-        .kf-sub-fixed { display: flex; flex-direction: column; justify-content: center; }
+        .kf-sub-fixed { display: flex; flex-direction: column; justify-content: center; align-items: center; }
 
         /* cards */
         .kf-cards { display: flex; flex-direction: column; gap: 24px; }
