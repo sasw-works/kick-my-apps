@@ -50,10 +50,14 @@ export default function AudienceSection() {
   return (
     <section className="kma-audience" aria-label="Who it's for">
       <style>{`
+        /* Same width as the "Deep, but never messy" body above: 1428px, or the screen minus 24px each side
+           (that section breaks out of its container the same way and scales to fit). */
         .kma-audience {
-          width: 100%;
-          max-width: 1170px;
-          margin: 90px auto 0;
+          position: relative;
+          left: 50%;
+          transform: translateX(-50%);
+          width: min(1428px, calc(100vw - 48px));
+          margin: 90px 0 0;
           display: flex;
           flex-direction: column;
           align-items: center;
