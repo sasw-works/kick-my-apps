@@ -180,7 +180,7 @@ export default function FeaturesSection() {
         .kf-flexc { display: flex; align-items: center; justify-content: center; container-type: size; }
 
         /* headline: tag -> h2 -> sub */
-        .kf-headline { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 10px; width: 100%; }
+        .kf-headline { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 16px; width: 100%; }
         /* Headline: Inter variable, weight 620, 64/109%, letter-spacing -6.1%, #FAFAFA (dark theme). */
         .kf-h2 {
           margin: 0; font-family: var(--font-inter), sans-serif; font-style: normal; font-weight: 620;

@@ -61,7 +61,7 @@ export default function LegacyFaqSection() {
            section's title already dropped to 32px. margin-top drops to 90px to match those same
            sections' own top spacing (never large-margin adjusted for mobile there either, but 90
            rather than a desktop-only 150). Desktop is untouched either way. */
-        .faq-headline { display: flex; flex-direction: column; align-items: center; gap: 12px; text-align: center; margin-top: 150px; margin-bottom: 48px; }
+        .faq-headline { display: flex; flex-direction: column; align-items: center; gap: 16px; text-align: center; margin-top: 150px; margin-bottom: 48px; }
         .mkt-section-sub { margin: 0; font-size: var(--fs-18); line-height: 28px; font-weight: 400; color: var(--muted); }
         @media (max-width: 560px) {
           /* 66, not 90: the section right above this one (VideoFeatureGrid) carries its own ~24px

@@ -96,7 +96,7 @@ export default function PricingSection() {
           align-items: center;
           gap: 50px;
         }
-        .pr-headline { display: flex; flex-direction: column; align-items: center; gap: 10px; text-align: center; }
+        .pr-headline { display: flex; flex-direction: column; align-items: center; gap: 16px; text-align: center; }
         .pr-title { max-width: 100%; }
         .pr-sub { margin: 0; font-size: var(--fs-18); line-height: 28px; font-weight: 400; color: var(--muted); }
 

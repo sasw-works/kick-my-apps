@@ -63,7 +63,7 @@ export default function AudienceSection() {
           align-items: center;
           gap: 50px;
         }
-        .au-headline { display: flex; flex-direction: column; align-items: center; gap: 10px; text-align: center; }
+        .au-headline { display: flex; flex-direction: column; align-items: center; gap: 16px; text-align: center; }
         .au-title { max-width: 100%; }
         .au-sub { margin: 0; font-size: var(--fs-18); line-height: 28px; font-weight: 400; color: var(--muted); }
 
