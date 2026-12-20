@@ -13,7 +13,7 @@
     "@vercel/analytics": "^2.0.1",
     "@vercel/postgres": "^0.10.0",
     "google-play-scraper": "^10.1.4",
-    "html2canvas": "^1.4.1",
+    "html2canvas-pro": "^2.6.8",
     "jspdf": "^4.2.1",
     "lucide-react": "^1.27.0",
     "next": "16.2.12",

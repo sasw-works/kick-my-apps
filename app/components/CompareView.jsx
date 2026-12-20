@@ -105,7 +105,7 @@ function FindingCompareBlock({ f, appName }) {
   if (!f) {
     return (
       <div className="fc-missing">
-        <Minus size={14} /> Veri yok
+        <Minus size={14} /> No data
       </div>
     );
   }
@@ -128,6 +128,54 @@ function FindingCompareBlock({ f, appName }) {
   );
 }
 
+const A11Y_CHECKS = [
+  ["touch_targets", "Touch targets"],
+  ["text_size", "Text size"],
+  ["contrast", "Color contrast"],
+  ["color_only", "Color-only meaning"],
+  ["labels", "Labels & hints"],
+];
+const A11Y_STATUS = {
+  good: { ...STATUS_META.good, label: "Looks fine" },
+  warn: { ...STATUS_META.warn, label: "Needs attention" },
+  bad: { ...STATUS_META.bad, label: "Problem" },
+  unknown: { color: "var(--muted)", Icon: Minus, label: "Can't tell from screenshots" },
+};
+
+function a11yByCheck(scan) {
+  const map = {};
+  const list = scan?.result_json?.accessibilityChecks;
+  for (const c of Array.isArray(list) ? list : []) if (c?.check) map[c.check] = c;
+  return map;
+}
+
+function A11yBlock({ c }) {
+  if (!c) {
+    return (
+      <div className="fc-missing">
+        <Minus size={14} /> Not assessed in this report
+      </div>
+    );
+  }
+  const meta = A11Y_STATUS[c.status] || A11Y_STATUS.unknown;
+  const Icon = meta.Icon;
+  return (
+    <div className="fc-block" style={{ borderLeftColor: meta.color }}>
+      <div className="fc-status" style={{ color: meta.color }}>
+        <Icon size={13} />
+        {meta.label}
+      </div>
+      {c.note && <p className="fc-text">{c.note}</p>}
+      {c.suggestion && (
+        <div className="fc-suggestion">
+          <Lightbulb size={11} color="var(--yellow)" />
+          <span>{c.suggestion}</span>
+        </div>
+      )}
+    </div>
+  );
+}
+
 export default function CompareView({ scans, onBack }) {
   const [a, b] = scans;
   const findingsAMap = findingsByKey(a);
@@ -142,6 +190,8 @@ export default function CompareView({ scans, onBack }) {
   const lensB = lensSummaryFor(findingsBList);
   const verdict = buildVerdict(a, b, lensA, lensB);
 
+  const a11yA = a11yByCheck(a);
+  const a11yB = a11yByCheck(b);
   const reviewA = a?.result_json?.reviewSummary;
   const reviewB = b?.result_json?.reviewSummary;
 
@@ -324,6 +374,30 @@ export default function CompareView({ scans, onBack }) {
           );
         })}
       </div>
+
+      {/* Accessibility checklist comparison (only when either report has one) */}
+      {(a11yA && Object.keys(a11yA).length > 0) || (a11yB && Object.keys(a11yB).length > 0) ? (
+        <>
+          <div className="cmp-section-title">ACCESSIBILITY CHECKLIST COMPARISON</div>
+          <div data-testid="compare-accessibility">
+            {A11Y_CHECKS.filter(([k]) => a11yA[k] || a11yB[k]).map(([k, label]) => (
+              <div key={k} style={{ marginBottom: 18 }}>
+                <div className="fc-cat-header">
+                  <Accessibility size={15} color="var(--muted)" />
+                  {label}
+                </div>
+                <div className="fc-grid">
+                  <A11yBlock c={a11yA[k]} />
+                  <A11yBlock c={a11yB[k]} />
+                </div>
+              </div>
+            ))}
+            <p className="fc-text" style={{ color: "var(--muted)" }}>
+              Visual estimates from screenshots, not an audit.
+            </p>
+          </div>
+        </>
+      ) : null}
 
       {/* Detailed finding comparison */}
       {allKeys.length > 0 && (

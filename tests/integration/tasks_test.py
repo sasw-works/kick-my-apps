@@ -174,6 +174,25 @@ check("an app analyzed without a link is its own project, keyed by name", any(p[
 req("DELETE","/api/account/delete",cookie=BOB)
 check("deleting an account removes its task rows", psql("select count(*) from task_status where user_email='bob@x.com'")=="0")
 
+print("== 7c. accessibility checks are tasks too")
+URL7="https://apps.apple.com/us/app/a11y/id666666"; PK7="app:666666"
+res7=rj(Fd("cta","good")); res7["accessibilityChecks"]=[
+  {"check":"contrast","status":"bad","note":"Grey caption text looks low contrast.","suggestion":"Darken the caption text.","standard":"WCAG 1.4.3"},
+  {"check":"labels","status":"unknown","note":"","suggestion":"","standard":""},
+  {"check":"text_size","status":"good","note":"ok","suggestion":"","standard":""}]
+save(ALICE,"A11y",res7,URL7)
+st,js,_=proj(ALICE,PK7)
+t7=[t["key"] for t in js["tasks"]] if js else []
+check("a failing accessibility check is a task", t7==["a11y:contrast"], js)
+check("it carries the note and suggestion", js and js["tasks"][0]["finding"].startswith("Grey caption") and js["tasks"][0]["suggestion"]=="Darken the caption text." and js["tasks"][0]["title"]=="Accessibility: Color contrast", js)
+st,js,_=setst(ALICE,PK7,"a11y:contrast","inprogress")
+check("its status can be set", st==200 and js["counts"]["inprogress"]==1, js)
+check("an 'unknown' or passing check can't be tracked", setst(ALICE,PK7,"a11y:labels","done")[0]==400 and setst(ALICE,PK7,"a11y:text_size","done")[0]==400)
+check("nor can a made-up one", setst(ALICE,PK7,"a11y:nonsense","done")[0]==400)
+st,_,body=req("GET",f"/api/tasks/export?project={urllib.parse.quote(PK7)}&format=md",cookie=ALICE)
+check("export includes it", st==200 and "Accessibility: Color contrast" in body, body[:300])
+BOB7=signin("bob@x.com"); r7=setst(BOB7,PK7,"a11y:contrast","done"); check("another user can't touch it", r7[0]==404, r7[:2])
+
 print("== 8. rate limit")
 psql("truncate rate_limits")
 sts=[setst(ALICE,PK,"trust","done")[0] for _ in range(601)]

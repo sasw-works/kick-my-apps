@@ -1,6 +1,14 @@
 // A "project" is one app: all of a user's reports of the same app. Task progress belongs to the
 // project, not to a single report, so it survives re-scans.
 
+export const A11Y_LABEL = {
+  touch_targets: "Touch targets",
+  text_size: "Text size",
+  contrast: "Color contrast",
+  color_only: "Color-only meaning",
+  labels: "Labels & hints",
+};
+
 const isOpen = (s) => s === "bad" || s === "warn";
 
 // Prefers the App Store id (or Play package name) from the link (stable even if the name changes); falls back to the name
@@ -16,6 +24,20 @@ export function projectKey(appName, storeUrl) {
 
 export const TASK_STATUSES = ["todo", "inprogress", "done", "wontdo"];
 
+export function scanFindingIndex(scan) {
+  const m = new Map();
+  for (const f of Array.isArray(scan?.findings) ? scan.findings : []) if (f?.key) m.set(f.key, f);
+  // The accessibility checklist of a report is tracked like any other finding (key a11y:<check>);
+  // "unknown" means the screenshots couldn't tell, so it is neither an issue nor a confirmed fix.
+  for (const c of Array.isArray(scan?.a11y) ? scan.a11y : []) {
+    const label = A11Y_LABEL[c?.check];
+    if (!label || (c.status !== "good" && c.status !== "warn" && c.status !== "bad")) continue;
+    const key = `a11y:${c.check}`;
+    if (!m.has(key)) m.set(key, { key, status: c.status, title: `Accessibility: ${label}`, finding: c.note, suggestion: c.suggestion });
+  }
+  return m;
+}
+
 // scansNewestFirst: one project's reports, [{ id, created_at, findings }]. statusByKey: what the
 // user has recorded, { findingKey: { status: "done"|"wontdo", updated_at } }.
 //
@@ -30,13 +52,8 @@ export function computeProjectTasks(scansNewestFirst, statusByKey = {}, extraTas
   const [latest, prev] = scansNewestFirst;
   if (!latest) return { tasks: [], verified: [], counts: { todo: 0, inprogress: 0, done: 0, wontdo: 0, verified: 0 } };
 
-  const index = (scan) => {
-    const m = new Map();
-    for (const f of Array.isArray(scan?.findings) ? scan.findings : []) if (f?.key) m.set(f.key, f);
-    return m;
-  };
-  const cur = index(latest);
-  const old = index(prev);
+  const cur = scanFindingIndex(latest);
+  const old = scanFindingIndex(prev);
   const latestAt = new Date(latest.created_at).getTime();
 
   const tasks = [];

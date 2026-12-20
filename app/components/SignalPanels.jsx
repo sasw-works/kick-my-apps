@@ -200,6 +200,11 @@ export function AccessibilityChecklist({ checks }) {
                   {CHECK_LABEL[c.check]} <span className="sig-status" style={{ color: meta.color }}>{meta.text}</span>
                 </div>
                 {c.note && <div className="sig-evidence">{c.note}</div>}
+                {c.suggestion && (
+                  <div className="sig-fix" data-testid="accessibility-suggestion">
+                    <strong>Suggested fix:</strong> {c.suggestion}
+                  </div>
+                )}
                 {c.standard && <div className="risk-guideline">{c.standard}</div>}
               </div>
             </div>
@@ -213,6 +218,8 @@ export function AccessibilityChecklist({ checks }) {
 export function SignalPanelStyles() {
   return (
     <style>{`
+      .sig-fix { font-size: 13px; line-height: 1.5; color: var(--chalk); margin-top: 6px; }
+      .sig-fix strong { color: var(--teal); font-weight: 600; }
       .sig-stat { font-size: 14px; color: var(--chalk); margin-bottom: 8px; }
       .sig-stat strong { color: var(--kick); font-family: var(--font-mono); }
       .sig-summary { font-size: 14px; color: var(--chalk); line-height: 1.5; margin-bottom: 12px; }

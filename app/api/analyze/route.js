@@ -63,7 +63,7 @@ than English.
     "suggestions": ["<1-3 concrete suggestions>"]
   } or null,
   "accessibilityChecks": [
-    { "check": "<touch_targets|text_size|contrast|color_only|labels>", "status": "<good|warn|bad|unknown>", "note": "<one sentence on what you see>", "standard": "<e.g. 'WCAG 2.5.8 / Apple HIG 44pt', 'WCAG 1.4.3', 'Material 48dp'>" }
+    { "check": "<touch_targets|text_size|contrast|color_only|labels>", "status": "<good|warn|bad|unknown>", "note": "<one sentence on what you see>", "suggestion": "<only for warn/bad: one concrete fix, one sentence; otherwise empty>", "standard": "<e.g. 'WCAG 2.5.8 / Apple HIG 44pt', 'WCAG 1.4.3', 'Material 48dp'>" }
   ] or null
 }
 

@@ -1,5 +1,5 @@
 // Unit test for app/lib/projects.js (no server or database): node tests/integration/projects_test.mjs
-import { projectKey, computeProjectTasks, groupProjects } from "../../app/lib/projects.js";
+import { projectKey, computeProjectTasks, groupProjects, scanFindingIndex } from "../../app/lib/projects.js";
 let ok = 0, bad = 0;
 const check = (n, c, d = "") => { c ? (ok++, console.log("  ok  ", n)) : (bad++, console.log("  FAIL", n, d)); };
 const f = (key, status) => ({ key, status, title: key, finding: "f", suggestion: "s" });
@@ -32,6 +32,21 @@ check("a new issue is flagged new; a persisting one is not", r.tasks.find((t) =>
 r = computeProjectTasks([scan(2, T1, f("a", "bad")), scan(1, T0, f("zzz", "bad"))]);
 check("a category missing from the newer scan isn't claimed fixed", r.verified.length === 0);
 check("counts add up", r.counts.todo === 1 && r.counts.done === 0 && r.counts.verified === 0);
+
+console.log("== accessibility checks as tasks");
+const A = (check, status, note = "n", suggestion = "fix it") => ({ check, status, note, suggestion });
+const a11yScan = (id, at, a11y) => ({ id, created_at: at, findings: [], a11y });
+r = computeProjectTasks([a11yScan(2, T1, [A("contrast", "bad"), A("labels", "warn"), A("text_size", "good"), A("touch_targets", "unknown")])]);
+check("bad/warn checks become tasks keyed a11y:<check>", keys(r.tasks) === "a11y:contrast,a11y:labels", keys(r.tasks));
+check("task carries title, severity, note and the suggestion", r.tasks[0].title === "Accessibility: Color contrast" && r.tasks[0].severity === "bad" && r.tasks[0].finding === "n" && r.tasks[0].suggestion === "fix it");
+check("good and unknown checks are not tasks", !r.tasks.some((t) => t.key === "a11y:text_size" || t.key === "a11y:touch_targets"));
+r = computeProjectTasks([a11yScan(2, T1, [A("contrast", "good"), A("labels", "bad")]), a11yScan(1, T0, [A("contrast", "bad"), A("labels", "bad")])]);
+check("a check that now passes is verified; one that persists is not new", keys(r.verified) === "a11y:contrast" && !r.tasks[0].isNew, JSON.stringify(r));
+r = computeProjectTasks([a11yScan(2, T1, [A("contrast", "bad")])], { "a11y:contrast": { status: "done", updated_at: T0 } });
+check("done before a newer scan that still flags it -> back to todo", r.tasks[0].status === "todo" && r.tasks[0].reappeared);
+r = computeProjectTasks([{ id: 1, created_at: T1, findings: [f("cta", "bad")], a11y: null }]);
+check("reports without checks still work", keys(r.tasks) === "cta");
+check("scanFindingIndex has both kinds", scanFindingIndex({ findings: [f("cta", "bad")], a11y: [A("labels", "warn")] }).size === 2);
 
 console.log("== groupProjects");
 const g = groupProjects([

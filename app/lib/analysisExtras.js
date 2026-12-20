@@ -81,10 +81,13 @@ export function normalizeAccessibilityChecks(raw) {
     const check = oneOf(c.check, CHECKS, null);
     if (!check || seen.has(check)) continue; // one row per check, first wins
     seen.add(check);
+    const status = oneOf(c.status, CHECK_STATUS, "unknown");
     checks.push({
       check,
-      status: oneOf(c.status, CHECK_STATUS, "unknown"),
+      status,
       note: str(c.note, 260),
+      // A fix only makes sense for something that needs one.
+      suggestion: status === "warn" || status === "bad" ? str(c.suggestion, 240) : "",
       standard: str(c.standard, 100),
     });
   }

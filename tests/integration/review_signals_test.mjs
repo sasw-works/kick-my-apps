@@ -69,6 +69,16 @@ r = applyAnalysisExtras({ accessibilityChecks: [{ check: "labels", status: "good
 check("no screenshots -> accessibility removed even if the model produced it", r.accessibilityChecks === null);
 check("clean reviews -> no empty performance panel", r.performanceStability === null);
 check("normalizeAccessibilityChecks([]) -> null", normalizeAccessibilityChecks([]) === null);
+r = normalizeAccessibilityChecks([
+  { check: "contrast", status: "bad", note: "n", suggestion: "Raise the contrast of the grey caption text." },
+  { check: "labels", status: "good", note: "n", suggestion: "should be dropped for a passing check" },
+  { check: "text_size", status: "unknown", suggestion: "also dropped" },
+  { check: "touch_targets", status: "warn", suggestion: "x".repeat(500) },
+]);
+check("a failing check keeps its suggestion", r[0].suggestion === "Raise the contrast of the grey caption text.");
+check("good / unknown checks never carry a suggestion", r[1].suggestion === "" && r[2].suggestion === "");
+check("suggestion is length-limited", r[3].suggestion.length <= 240 && r[3].suggestion.length > 0);
+check("missing suggestion -> empty string (old reports)", normalizeAccessibilityChecks([{ check: "labels", status: "bad" }])[0].suggestion === "");
 
 console.log(`\nRESULT: ${ok} passed, ${bad} failed`);
 process.exit(bad ? 1 : 0);

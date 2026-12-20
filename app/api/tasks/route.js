@@ -2,7 +2,7 @@ import { sql } from "@vercel/postgres";
 import { getCurrentUser, unauthorized } from "../../lib/requireUser";
 import { rateLimit, tooManyRequests } from "../../lib/rateLimit";
 import { errorText } from "../../lib/secrets";
-import { computeProjectTasks, TASK_STATUSES } from "../../lib/projects";
+import { computeProjectTasks, scanFindingIndex, TASK_STATUSES } from "../../lib/projects";
 import { loadProjects, loadStatusMap, loadCustomTasks, loadAllCustomTasks } from "../../lib/taskData";
 
 export const runtime = "nodejs";
@@ -103,7 +103,7 @@ export async function PATCH(req) {
     // task the user made from review complaints.
     const custom = await loadCustomTasks(user.email, pk);
     const open =
-      (project.scans[0].findings || []).some((f) => f?.key === key && (f.status === "bad" || f.status === "warn")) ||
+      (() => { const f = scanFindingIndex(project.scans[0]).get(key); return Boolean(f) && (f.status === "bad" || f.status === "warn"); })() ||
       custom.some((c) => c.key === key);
     if (!open) return Response.json({ error: "That isn't an open issue in this project." }, { status: 400 });
 
