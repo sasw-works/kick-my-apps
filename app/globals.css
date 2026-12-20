@@ -202,3 +202,12 @@ body {
 }
 .kma-dark .kma-h2-spec { color: #FAFAFA; }
 @media (max-width: 719px) { .kma-h2-spec { font-size: 36px; } }
+
+/* Tag above a section headline: no icon, no background, uppercase, with the colour sweep as its text fill
+   (coral red on the left to periwinkle on the right, sampled from the supplied reference). */
+.kma-tag {
+  display: block; width: fit-content; max-width: 100%; margin: 0 0 14px;
+  font-size: 14px; line-height: 16px; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase; text-align: center;
+  background-image: linear-gradient(90deg, #d86c70 0%, #d56d70 10%, #bf6c89 25%, #ab6c9a 40%, #a16da1 50%, #986ea7 60%, #8b70b0 75%, #8272b6 90%, #7873be 100%);
+  -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; color: transparent;
+}

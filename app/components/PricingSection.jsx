@@ -233,6 +233,7 @@ export default function PricingSection() {
         }
       `}</style>
       <div className="pr-headline">
+        <div className="kma-tag">Plans and pricing</div>
         <h2 className="pr-title kma-h2-spec">Simple pricing, real answers</h2>
         <p className="pr-sub">
           Start free and see what&apos;s hurting your app today. Upgrade whenever you need deeper, more frequent insight.

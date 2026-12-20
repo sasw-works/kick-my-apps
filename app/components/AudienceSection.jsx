@@ -96,6 +96,7 @@ export default function AudienceSection() {
         }
       `}</style>
       <div className="au-headline">
+        <div className="kma-tag">Built for your whole team</div>
         <h2 className="au-title kma-h2-spec">One platform, every role on your team</h2>
         <p className="au-sub">
           From designers to developers, everyone gets the exact feedback they need, in a format they can act on.

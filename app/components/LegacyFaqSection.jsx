@@ -109,6 +109,7 @@ export default function LegacyFaqSection() {
         .faq-support-btn:hover { filter: brightness(1.08); transform: translateY(-1px); }
       `}</style>
       <div className="faq-headline">
+        <div className="kma-tag">Good to know</div>
         <h2 className="kma-h2-spec">Frequently asked questions</h2>
         <p className="mkt-section-sub">We&apos;re happy to answer your questions</p>
       </div>
