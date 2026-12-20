@@ -1,4 +1,4 @@
-// Figma "Section 04" 4153:1824 — headline + 4 equal-width role cards, 60x60 icon tile each (3D icons from /public/audience).
+// Figma "Section 04" 4153:1824 — headline + 4 equal-width role cards, 88x88 icon each, no tile (3D icons from /public/audience).
 // Card body text is kept verbatim from Figma, including its truncated template string
 // ("...lack of  resources, and failed") — to be swapped for real copy later.
 
@@ -12,7 +12,7 @@ function Icon({ image }) {
   return (
     <div className="au-icon">
       {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img src={A + image} alt="" width={44} height={44} />
+      <img src={A + image} alt="" width={88} height={88} />
     </div>
   );
 }
@@ -45,8 +45,8 @@ export default function AudienceSection() {
   const { theme } = useTheme();
   const light = theme === "light";
   const c = light
-    ? { cardBg: "#eff1f4", cardBorder: "transparent", iconBg: "#f7f8fa", iconBorder: "#e3e8f0", title: "#1a2b3b", body: "#757e90" }
-    : { cardBg: "#15181e", cardBorder: "transparent", iconBg: "#1c2026", iconBorder: "transparent", title: "#ffffff", body: "#a1a1a1" };
+    ? { cardBg: "#eff1f4", cardBorder: "transparent", title: "#1a2b3b", body: "#757e90" }
+    : { cardBg: "#15181e", cardBorder: "transparent", title: "#ffffff", body: "#a1a1a1" };
   return (
     <section className="kma-audience" aria-label="Who it's for">
       <style>{`
@@ -76,8 +76,8 @@ export default function AudienceSection() {
           border-radius: 12px;
           box-sizing: border-box;
         }
-        .au-icon { position: relative; flex-shrink: 0; width: 60px; height: 60px; background: ${c.iconBg}; border: 1px solid ${c.iconBorder}; border-radius: 10px; box-sizing: border-box; }
-        .au-icon img { position: absolute; left: 7px; top: 7px; display: block; width: 44px; height: 44px; object-fit: contain; }
+        .au-icon { position: relative; flex-shrink: 0; width: 88px; height: 88px; }
+        .au-icon img { display: block; width: 88px; height: 88px; object-fit: contain; }
         .au-card-title { font-size: 18px; line-height: 20px; font-weight: 400; color: ${c.title}; }
         .au-card-body { margin-top: 16px; font-size: 16px; line-height: 24px; font-weight: 400; color: ${c.body}; }
 
