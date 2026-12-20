@@ -90,15 +90,17 @@ export default function PricingSection() {
         .kma-pricing {
           width: 100%;
           max-width: 1170px;
-          margin: 90px auto 0;
+          margin: 150px auto 0;
           display: flex;
           flex-direction: column;
           align-items: center;
           gap: 50px;
         }
-        .pr-headline { display: flex; flex-direction: column; align-items: center; gap: 16px; text-align: center; }
+        .pr-headline { margin-bottom: 25px; display: flex; flex-direction: column; align-items: center; gap: 16px; text-align: center; }
         .pr-title { max-width: 100%; }
         .pr-sub { margin: 0; font-size: var(--fs-18); line-height: 28px; font-weight: 400; color: var(--muted); }
+
+        @media (max-width: 560px) { .kma-pricing { margin-top: 90px; } }
 
         /* toggle: 400x60 glass pill, 250x48 blue pill slides between the two halves */
         .pr-tab {
@@ -236,7 +238,7 @@ export default function PricingSection() {
         <div className="kma-tag">Plans and pricing</div>
         <h2 className="pr-title kma-h2-spec">Simple pricing, real answers</h2>
         <p className="pr-sub">
-          Start free and see what&apos;s hurting your app today. Upgrade whenever you need deeper, more frequent insight.
+          Start free and see what&apos;s hurting your app today.<br className="kma-br" /> Upgrade whenever you need deeper, more frequent insight.
         </p>
       </div>
 

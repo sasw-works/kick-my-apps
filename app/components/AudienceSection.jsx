@@ -57,13 +57,13 @@ export default function AudienceSection() {
           left: 50%;
           transform: translateX(-50%);
           width: min(1428px, calc(100vw - 48px));
-          margin: 90px 0 0;
+          margin: 150px 0 0;
           display: flex;
           flex-direction: column;
           align-items: center;
           gap: 50px;
         }
-        .au-headline { display: flex; flex-direction: column; align-items: center; gap: 16px; text-align: center; }
+        .au-headline { margin-bottom: 25px; display: flex; flex-direction: column; align-items: center; gap: 16px; text-align: center; }
         .au-title { max-width: 100%; }
         .au-sub { margin: 0; font-size: var(--fs-18); line-height: 28px; font-weight: 400; color: var(--muted); }
 
@@ -90,6 +90,7 @@ export default function AudienceSection() {
           .au-card { flex: 1 1 calc(50% - 9px); }
         }
         @media (max-width: 560px) {
+          .kma-audience { margin-top: 90px; }
           .au-sub { white-space: normal; }
           .au-cards { flex-direction: column; }
           .au-card { flex: 1 1 auto; }
@@ -99,7 +100,7 @@ export default function AudienceSection() {
         <div className="kma-tag">Built for your whole team</div>
         <h2 className="au-title kma-h2-spec">One platform, every role on your team</h2>
         <p className="au-sub">
-          From designers to developers, everyone gets the exact feedback they need, in a format they can act on.
+          From designers to developers, everyone gets the exact feedback they need,<br className="kma-br" /> in a format they can act on.
         </p>
       </div>
       <div className="au-cards">

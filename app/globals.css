@@ -211,3 +211,5 @@ body {
   background-image: linear-gradient(90deg, #d86c70 0%, #d56d70 10%, #bf6c89 25%, #ab6c9a 40%, #a16da1 50%, #986ea7 60%, #8b70b0 75%, #8272b6 90%, #7873be 100%);
   -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; color: transparent;
 }
+
+@media (max-width: 719px) { .kma-br { display: none; } }

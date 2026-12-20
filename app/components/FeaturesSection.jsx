@@ -98,7 +98,7 @@ function GroupIcon({ inset, group, pad, src, light }) {
 
 function Headline({ title, subLines, subColor, subLh, subH, gapBelow, light, pill = "Convention over Configuration" }) {
   return (
-    <div className="kf-headline" style={{ marginBottom: gapBelow }}>
+    <div className="kf-headline" style={{ marginBottom: `calc(${gapBelow}px / var(--kz, 1))` }}>
       <div className="kma-tag">{pill}</div>
       <h2 className="kf-h2">{title}</h2>
       <p className={`kf-sub${subH ? " kf-sub-fixed" : ""}`} style={{ color: subColor, lineHeight: `${subLh}px`, height: subH }}>
@@ -163,11 +163,11 @@ export default function FeaturesSection() {
           left: 50%;
           transform: translateX(-50%);
           width: min(1628px, 100vw);
-          margin-top: 35px;
+          margin-top: 50px;
           background: ${c.pageBg};
           font-family: var(--font-inter), sans-serif;
         }
-        .kma-features-fit { width: ${DESIGN_W}px; margin: 0 auto; display: flex; flex-direction: column; gap: 94px; }
+        .kma-features-fit { width: ${DESIGN_W}px; margin: 0 auto; display: flex; flex-direction: column; gap: calc(150px / var(--kz, 1)); }
 
         .kf-abs { position: absolute; }
         .kf-clip { overflow: hidden; }
@@ -223,7 +223,7 @@ export default function FeaturesSection() {
         }
       `}</style>
 
-      <div className="kma-features-fit" style={{ zoom: fit }}>
+      <div className="kma-features-fit" style={{ zoom: fit, "--kz": fit }}>
         {/* ============================ Section 01 ============================ */}
         <div className="kf-sec1" style={{ display: "flex", flexDirection: "column" }}>
           <Headline
@@ -235,7 +235,7 @@ export default function FeaturesSection() {
             ]}
             subColor={c.sub}
             subLh={32}
-            gapBelow={82}
+            gapBelow={75}
           />
           <div className="kf-cards">
             <div className="kf-row">
@@ -396,7 +396,7 @@ export default function FeaturesSection() {
             subColor={c.sub}
             subLh={28}
             subH={48}
-            gapBelow={80}
+            gapBelow={75}
           />
           <div className="kf-row">
             {/* Compare your app with a competitor */}
