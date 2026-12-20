@@ -1,3 +1,4 @@
+import { A11Y_SCHEMA_LINE, A11Y_GUIDE } from "../../lib/accessibilityChecks";
 import { fetchAppStoreReviews, fetchAppStoreListing, computeReviewAnalytics } from "../../lib/reviews";
 import { computeLensScores } from "../../lib/lensScores";
 import { applyAnalysisExtras } from "../../lib/analysisExtras";
@@ -63,7 +64,7 @@ than English.
     "suggestions": ["<1-3 concrete suggestions>"]
   } or null,
   "accessibilityChecks": [
-    { "check": "<touch_targets|text_size|contrast|color_only|labels>", "status": "<good|warn|bad|unknown>", "note": "<one sentence on what you see>", "suggestion": "<only for warn/bad: one concrete fix, one sentence; otherwise empty>", "standard": "<e.g. 'WCAG 2.5.8 / Apple HIG 44pt', 'WCAG 1.4.3', 'Material 48dp'>" }
+    ${A11Y_SCHEMA_LINE}
   ] or null
 }
 
@@ -119,8 +120,10 @@ Rules:
   navigation pattern that differs from the platform's convention); at most 4. deviceSignals ONLY from
   devices, OS versions or screen sizes reviewers name; at most 4. Null if neither reviews nor
   screenshots were given. Don't invent a platform the app doesn't target.
-- accessibilityChecks: one entry per check you can actually judge from the screenshots, at most 5, no
-  duplicates. Use status "unknown" when the screenshots don't let you tell. Never state exact pixel
+- accessibilityChecks: one entry per check you can actually judge from the screenshots, at most 9, no
+  duplicates. The checks are:
+${A11Y_GUIDE}
+  Use status "unknown" when the screenshots don't let you tell. Never state exact pixel
   sizes or contrast ratios as measurements; say "appears" / "looks like". Null if no screenshots.
 - Keep these three sections compact so the whole response stays within the output limit. They do not
   count toward the 5-11 findings and must not duplicate them word for word.

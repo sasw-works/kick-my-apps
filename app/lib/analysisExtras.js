@@ -3,11 +3,12 @@
 // Model output is untrusted: wrong types, unknown enum values, runaway lengths and extra keys are
 // all coerced or dropped here so the report UI can render whatever comes out without guarding.
 
+import { A11Y_KEYS } from "./accessibilityChecks.js";
 import { computeReviewSignals } from "./reviewSignals.js";
 
 const SIGNAL_TYPES = ["slow", "crash", "battery", "loading", "freeze", "storage", "network", "other"];
 const SEVERITIES = ["high", "medium", "low"];
-const CHECKS = ["touch_targets", "text_size", "contrast", "color_only", "labels"];
+const CHECKS = A11Y_KEYS;
 const CHECK_STATUS = ["good", "warn", "bad", "unknown"];
 
 const isObj = (v) => v && typeof v === "object" && !Array.isArray(v);

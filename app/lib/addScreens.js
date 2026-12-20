@@ -1,3 +1,4 @@
+import { A11Y_SCHEMA_LINE, A11Y_GUIDE } from "./accessibilityChecks.js";
 import { computeLensScores } from "./lensScores.js";
 import { normalizeCompatibility, normalizeAccessibilityChecks } from "./analysisExtras.js";
 
@@ -38,7 +39,7 @@ Write everything in English. Answer with JSON only:
   ],
   "approvalRisks": [ { "issue": "<a concrete risk you can see>", "guideline": "<Apple/Google guideline area>", "severity": "<high|medium>" } ],
   "compatibility": { "summary": "", "platformNotes": [ { "issue": "<platform-convention issue you can see>", "guideline": "<e.g. Apple HIG: Navigation bars>", "severity": "<high|medium|low>" } ] } or null,
-  "accessibilityChecks": [ { "check": "<touch_targets|text_size|contrast|color_only|labels>", "status": "<good|warn|bad|unknown>", "note": "<one sentence>", "standard": "<e.g. WCAG 1.4.3>" } ] or null
+  "accessibilityChecks": [ ${A11Y_SCHEMA_LINE} ] or null
 }
 
 Rules:
@@ -47,6 +48,8 @@ Rules:
 - boundingBox only when you are fairly sure where it is; otherwise null.
 - approvalRisks: only concrete visible risks (placeholder text, broken-looking screens, misleading claims); an empty array if none.
 - Never state pixel sizes or contrast ratios as measurements; say "appears" or "looks like".
+- accessibilityChecks: one entry per check you can actually judge, no duplicates, status "unknown" when the screenshots don't show enough. The checks are:
+${A11Y_GUIDE}
 - Findings already known from the app's store listing and reviews (don't repeat them, add what the screenshots show):
 ${known || "- (none)"}`;
 }

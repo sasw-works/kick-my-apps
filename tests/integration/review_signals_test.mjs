@@ -79,6 +79,17 @@ check("a failing check keeps its suggestion", r[0].suggestion === "Raise the con
 check("good / unknown checks never carry a suggestion", r[1].suggestion === "" && r[2].suggestion === "");
 check("suggestion is length-limited", r[3].suggestion.length <= 240 && r[3].suggestion.length > 0);
 check("missing suggestion -> empty string (old reports)", normalizeAccessibilityChecks([{ check: "labels", status: "bad" }])[0].suggestion === "");
+console.log("== the accessibility check list");
+{
+  const { ACCESSIBILITY_CHECKS, A11Y_KEYS, A11Y_LABEL } = await import("../../app/lib/accessibilityChecks.js");
+  const { buildVisualPrompt } = await import("../../app/lib/addScreens.js");
+  check("nine checks, unique keys, each with a label, instruction and standard", ACCESSIBILITY_CHECKS.length === 9 && new Set(A11Y_KEYS).size === 9 && ACCESSIBILITY_CHECKS.every((c) => c.label && c.ask && c.standard));
+  check("the four newer checks exist", ["hierarchy", "text_spacing", "error_visibility", "color_blind"].every((k) => A11Y_KEYS.includes(k)));
+  const all = normalizeAccessibilityChecks(A11Y_KEYS.map((k) => ({ check: k, status: "warn", note: "n", suggestion: "s" })));
+  check("every check is accepted by the validator", all && all.length === 9 && all.every((c) => c.suggestion === "s" && A11Y_LABEL[c.check]));
+  const prompt = buildVisualPrompt({ appName: "X", genre: "", existingTitles: [], count: 2 });
+  check("the add-screens prompt names every check and asks for a suggestion", A11Y_KEYS.every((k) => prompt.includes(k)) && prompt.includes('"suggestion": "<only for warn/bad'));
+}
 
 console.log(`\nRESULT: ${ok} passed, ${bad} failed`);
 process.exit(bad ? 1 : 0);

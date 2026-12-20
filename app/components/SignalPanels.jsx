@@ -1,5 +1,6 @@
 "use client";
 
+import { A11Y_LABEL } from "../lib/accessibilityChecks";
 import { AlertTriangle, CheckCircle2, XCircle, HelpCircle } from "lucide-react";
 
 // Three optional report panels: Performance & Stability and Compatibility (from reviews /
@@ -7,13 +8,7 @@ import { AlertTriangle, CheckCircle2, XCircle, HelpCircle } from "lucide-react";
 // data is missing, so reports saved before these existed look exactly as they did.
 
 const SEV_COLOR = { high: "var(--kick)", medium: "var(--yellow)", low: "var(--teal)" };
-const CHECK_LABEL = {
-  touch_targets: "Touch targets",
-  text_size: "Text size",
-  contrast: "Color contrast",
-  color_only: "Color-only meaning",
-  labels: "Labels & hints",
-};
+const CHECK_LABEL = A11Y_LABEL;
 const STATUS_META = {
   good: { color: "var(--teal)", Icon: CheckCircle2, text: "Looks fine" },
   warn: { color: "var(--yellow)", Icon: AlertTriangle, text: "Worth a look" },

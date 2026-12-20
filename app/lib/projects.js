@@ -1,13 +1,8 @@
+import { A11Y_LABEL } from "./accessibilityChecks.js";
+
 // A "project" is one app: all of a user's reports of the same app. Task progress belongs to the
 // project, not to a single report, so it survives re-scans.
 
-export const A11Y_LABEL = {
-  touch_targets: "Touch targets",
-  text_size: "Text size",
-  contrast: "Color contrast",
-  color_only: "Color-only meaning",
-  labels: "Labels & hints",
-};
 
 const isOpen = (s) => s === "bad" || s === "warn";
 

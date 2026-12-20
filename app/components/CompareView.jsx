@@ -1,6 +1,7 @@
 "use client";
 
 import React from "react";
+import { ACCESSIBILITY_CHECKS } from "../lib/accessibilityChecks";
 import {
   CheckCircle2,
   AlertTriangle,
@@ -128,13 +129,7 @@ function FindingCompareBlock({ f, appName }) {
   );
 }
 
-const A11Y_CHECKS = [
-  ["touch_targets", "Touch targets"],
-  ["text_size", "Text size"],
-  ["contrast", "Color contrast"],
-  ["color_only", "Color-only meaning"],
-  ["labels", "Labels & hints"],
-];
+const A11Y_CHECKS = ACCESSIBILITY_CHECKS.map((c) => [c.key, c.label]);
 const A11Y_STATUS = {
   good: { ...STATUS_META.good, label: "Looks fine" },
   warn: { ...STATUS_META.warn, label: "Needs attention" },
