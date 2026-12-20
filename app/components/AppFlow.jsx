@@ -9,7 +9,7 @@ import { useSignInModal } from "./SignInModalProvider";
 import { reportPath } from "../lib/reportPath";
 import { savePendingQuery, takePendingQuery, clearPendingQuery } from "../lib/pendingQuery";
 import HealthReport from "./HealthReport";
-import DashboardSection from "./DashboardSection";
+import ProcessSection from "./ProcessSection";
 import CustomersSection from "./CustomersSection";
 import FeaturesSection from "./FeaturesSection";
 import AudienceSection from "./AudienceSection";
@@ -182,7 +182,7 @@ export default function AppFlow({ showMarketing = true }) {
           <UploadFlow onAnalyze={handleAnalyze} analyzing={analyzing} errorMessage={errorMessage} variant="dark" />
           {showMarketing && (
             <>
-              <DashboardSection />
+              <ProcessSection />
               <CustomersSection />
               <FeaturesSection />
               <AudienceSection />
