@@ -71,7 +71,7 @@ export default function LegacyFaqSection() {
           .faq-headline { margin-top: 66px; }
           .mkt-section-title { font-size: 32px; line-height: 1.25; }
         }
-        .faq-list { max-width: 720px; margin: 0 auto 48px; border-top: 1px solid var(--ink-3); }
+        .faq-list { width: 100%; max-width: 1170px; /* same width as the pricing cards */ margin: 0 auto 48px; border-top: 1px solid var(--ink-3); }
         .faq-row { border-bottom: 1px solid var(--ink-3); }
         .faq-q {
           width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 24px;
