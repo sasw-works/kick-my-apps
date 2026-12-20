@@ -96,7 +96,7 @@ function GroupIcon({ inset, group, pad, src, light }) {
   );
 }
 
-function Headline({ title, subLines, subColor, subLh, subH, gapBelow, light, pill = "Convention over Configuration" }) {
+function Headline({ title, subLines, subColor, subLh, subH, gapBelow, light, gradient = false, pill = "Convention over Configuration" }) {
   return (
     <div className="kf-headline" style={{ marginBottom: gapBelow }}>
       <div className="kf-pill">
@@ -104,7 +104,7 @@ function Headline({ title, subLines, subColor, subLh, subH, gapBelow, light, pil
         <img src={(light ? "/light/features/" : "/dark/features/") + "s1-link-icon.svg"} alt="" width={14} height={15} />
         <span>{pill}</span>
       </div>
-      <h2 className="kf-h2">{title}</h2>
+      <h2 className={gradient ? "kf-h2 kf-h2-grad" : "kf-h2"}>{title}</h2>
       <p className={`kf-sub${subH ? " kf-sub-fixed" : ""}`} style={{ color: subColor, lineHeight: `${subLh}px`, height: subH }}>
         <span>
           <Lines lines={subLines} />
@@ -196,6 +196,12 @@ export default function FeaturesSection() {
         .kf-pill img { display: block; flex-shrink: 0; }
         .kf-pill span { display: block; white-space: nowrap; }
         .kf-h2 { margin: 0; font-size: 48px; line-height: 63px; font-weight: 400; color: ${c.h2}; min-height: 64.8px; }
+        /* Colour sweep sampled from the supplied reference: coral red on the left to periwinkle on the right. */
+        .kf-h2-grad {
+          width: fit-content; max-width: 100%;
+          background-image: linear-gradient(90deg, #d86c70 0%, #d56d70 10%, #bf6c89 25%, #ab6c9a 40%, #a16da1 50%, #986ea7 60%, #8b70b0 75%, #8272b6 90%, #7873be 100%);
+          -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; color: transparent;
+        }
         .kf-sub { margin: 0; font-size: var(--fs-18); font-weight: 400; white-space: nowrap; }
         .kf-sub-fixed { display: flex; flex-direction: column; justify-content: center; }
 
@@ -238,6 +244,7 @@ export default function FeaturesSection() {
           <Headline
             light={light}
             title="Everything your reviews are telling you"
+            gradient
             subLines={[
               "Screenshot analysis and real user reviews come together in one comprehensive report, giving you a clearer view of",
               "both the user experience and actual customer feedback.",
