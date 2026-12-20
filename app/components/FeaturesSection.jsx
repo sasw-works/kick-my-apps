@@ -96,15 +96,15 @@ function GroupIcon({ inset, group, pad, src, light }) {
   );
 }
 
-function Headline({ title, subLines, subColor, subLh, subH, gapBelow, light, gradient = false, pill = "Convention over Configuration" }) {
+function Headline({ title, subLines, subColor, subLh, subH, gapBelow, light, pill = "Convention over Configuration" }) {
   return (
     <div className="kf-headline" style={{ marginBottom: gapBelow }}>
       <div className="kf-pill">
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img src={(light ? "/light/features/" : "/dark/features/") + "s1-link-icon.svg"} alt="" width={14} height={15} />
-        <span>{pill}</span>
+        <span className="kf-grad-text">{pill}</span>
       </div>
-      <h2 className={gradient ? "kf-h2 kf-h2-grad" : "kf-h2"}>{title}</h2>
+      <h2 className="kf-h2">{title}</h2>
       <p className={`kf-sub${subH ? " kf-sub-fixed" : ""}`} style={{ color: subColor, lineHeight: `${subLh}px`, height: subH }}>
         <span>
           <Lines lines={subLines} />
@@ -153,7 +153,7 @@ export default function FeaturesSection() {
     : {
         pageBg: "#0d1117",
         pillBg: "#15181e", pillBorder: "transparent", pillText: "#d8d8d8",
-        h2: "#ffffff", sub: "#a1a1aa",
+        h2: "#FAFAFA", sub: "#a1a1aa",
         cardBg: "#15181e", cardBorder: "transparent",
         cardTitle: "#ffffff", cardBody: "#a1a1a1",
         label: "#ffffff", muted: "#a1a1a1", fieldLabel: "#606060",
@@ -195,10 +195,14 @@ export default function FeaturesSection() {
         }
         .kf-pill img { display: block; flex-shrink: 0; }
         .kf-pill span { display: block; white-space: nowrap; }
-        .kf-h2 { margin: 0; font-size: 48px; line-height: 63px; font-weight: 400; color: ${c.h2}; min-height: 64.8px; }
-        /* Colour sweep sampled from the supplied reference: coral red on the left to periwinkle on the right. */
-        .kf-h2-grad {
-          width: fit-content; max-width: 100%;
+        /* Headline: Inter variable, weight 620, 64/109%, letter-spacing -6.1%, #FAFAFA (dark theme). */
+        .kf-h2 {
+          margin: 0; font-family: var(--font-inter), sans-serif; font-style: normal; font-weight: 620;
+          font-size: 64px; line-height: 1.09; letter-spacing: -0.061em; text-transform: none;
+          opacity: 1; color: ${c.h2}; min-height: 69.76px;
+        }
+        /* Tag text: colour sweep sampled from the supplied reference, coral red on the left to periwinkle on the right. */
+        .kf-grad-text {
           background-image: linear-gradient(90deg, #d86c70 0%, #d56d70 10%, #bf6c89 25%, #ab6c9a 40%, #a16da1 50%, #986ea7 60%, #8b70b0 75%, #8272b6 90%, #7873be 100%);
           -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; color: transparent;
         }
@@ -226,7 +230,7 @@ export default function FeaturesSection() {
         @media (max-width: 719px) {
           .kma-features { margin-top: 0; }
           .kma-features-fit { width: 100%; padding: 0 24px; gap: 64px; box-sizing: border-box; }
-          .kf-h2 { font-size: 32px; line-height: 1.2; min-height: 0; }
+          .kf-h2 { font-size: 36px; min-height: 0; }
           .kf-sub { white-space: normal; }
           .kf-sub-fixed { height: auto !important; display: block; }
           .kf-sub br, .kf-card-body br { display: none; }
@@ -244,7 +248,6 @@ export default function FeaturesSection() {
           <Headline
             light={light}
             title="Everything your reviews are telling you"
-            gradient
             subLines={[
               "Screenshot analysis and real user reviews come together in one comprehensive report, giving you a clearer view of",
               "both the user experience and actual customer feedback.",
