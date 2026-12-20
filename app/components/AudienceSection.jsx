@@ -64,7 +64,7 @@ export default function AudienceSection() {
           gap: 50px;
         }
         .au-headline { display: flex; flex-direction: column; align-items: center; gap: 10px; text-align: center; }
-        .au-title { margin: 0; font-size: 42px; line-height: 57.6px; font-weight: 400; color: var(--chalk); max-width: 724px; }
+        .au-title { max-width: 100%; }
         .au-sub { margin: 0; font-size: var(--fs-18); line-height: 28px; font-weight: 400; color: var(--muted); }
 
         .au-cards { display: flex; align-items: stretch; gap: 17px; width: 100%; }
@@ -90,14 +90,13 @@ export default function AudienceSection() {
           .au-card { flex: 1 1 calc(50% - 9px); }
         }
         @media (max-width: 560px) {
-          .au-title { font-size: 32px; line-height: 1.25; }
           .au-sub { white-space: normal; }
           .au-cards { flex-direction: column; }
           .au-card { flex: 1 1 auto; }
         }
       `}</style>
       <div className="au-headline">
-        <h2 className="au-title">One platform, every role on your team</h2>
+        <h2 className="au-title kma-h2-spec">One platform, every role on your team</h2>
         <p className="au-sub">
           From designers to developers, everyone gets the exact feedback they need, in a format they can act on.
         </p>

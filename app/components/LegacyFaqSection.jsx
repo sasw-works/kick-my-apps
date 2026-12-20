@@ -62,14 +62,12 @@ export default function LegacyFaqSection() {
            sections' own top spacing (never large-margin adjusted for mobile there either, but 90
            rather than a desktop-only 150). Desktop is untouched either way. */
         .faq-headline { display: flex; flex-direction: column; align-items: center; gap: 12px; text-align: center; margin-top: 150px; margin-bottom: 48px; }
-        .mkt-section-title { margin: 0; font-size: 42px; line-height: 57.6px; font-weight: 400; color: var(--chalk); }
         .mkt-section-sub { margin: 0; font-size: var(--fs-18); line-height: 28px; font-weight: 400; color: var(--muted); }
         @media (max-width: 560px) {
           /* 66, not 90: the section right above this one (VideoFeatureGrid) carries its own ~24px
              of trailing space, so 66 here lands the actual visible gap at 90px -- matching what
              Audience/Pricing measure between each other, not just this rule's own number. */
           .faq-headline { margin-top: 66px; }
-          .mkt-section-title { font-size: 32px; line-height: 1.25; }
         }
         .faq-list { width: 100%; max-width: 1170px; /* same width as the pricing cards */ margin: 0 auto 48px; border-top: 1px solid var(--ink-3); }
         .faq-row { border-bottom: 1px solid var(--ink-3); }
@@ -111,7 +109,7 @@ export default function LegacyFaqSection() {
         .faq-support-btn:hover { filter: brightness(1.08); transform: translateY(-1px); }
       `}</style>
       <div className="faq-headline">
-        <h2 className="mkt-section-title">Frequently asked questions</h2>
+        <h2 className="kma-h2-spec">Frequently asked questions</h2>
         <p className="mkt-section-sub">We&apos;re happy to answer your questions</p>
       </div>
       <div className="faq-list">

@@ -97,7 +97,7 @@ export default function PricingSection() {
           gap: 50px;
         }
         .pr-headline { display: flex; flex-direction: column; align-items: center; gap: 10px; text-align: center; }
-        .pr-title { margin: 0; font-size: 42px; line-height: 57.6px; font-weight: 400; color: var(--chalk); max-width: 724px; }
+        .pr-title { max-width: 100%; }
         .pr-sub { margin: 0; font-size: var(--fs-18); line-height: 28px; font-weight: 400; color: var(--muted); }
 
         /* toggle: 400x60 glass pill, 250x48 blue pill slides between the two halves */
@@ -223,7 +223,6 @@ export default function PricingSection() {
           .pr-list li { white-space: normal; font-size: 16px; }
         }
         @media (max-width: 720px) {
-          .pr-title { font-size: 32px; line-height: 1.25; }
           .pr-sub { white-space: normal; }
           .pr-tab { width: 100%; max-width: 400px; }
           .pr-tab-thumb, .pr-tab-btn { width: calc(50% - 5px); }
@@ -234,7 +233,7 @@ export default function PricingSection() {
         }
       `}</style>
       <div className="pr-headline">
-        <h2 className="pr-title">Simple pricing, real answers</h2>
+        <h2 className="pr-title kma-h2-spec">Simple pricing, real answers</h2>
         <p className="pr-sub">
           Start free and see what&apos;s hurting your app today. Upgrade whenever you need deeper, more frequent insight.
         </p>

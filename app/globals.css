@@ -192,3 +192,13 @@ body {
 @media (prefers-reduced-motion: reduce) {
   .kma-skeleton { animation: none; opacity: 0.75; }
 }
+
+/* Section headline typography (home page): Inter variable, weight 620, 64px / 109%, letter-spacing -6.1%.
+   #FAFAFA in the dark theme; the light theme keeps its dark ink. 36px on phones. */
+.kma-h2-spec {
+  margin: 0; font-family: var(--font-inter), sans-serif; font-style: normal; font-weight: 620;
+  font-size: 64px; line-height: 1.09; letter-spacing: -0.061em; text-transform: none; opacity: 1;
+  color: var(--chalk);
+}
+.kma-dark .kma-h2-spec { color: #FAFAFA; }
+@media (max-width: 719px) { .kma-h2-spec { font-size: 36px; } }
