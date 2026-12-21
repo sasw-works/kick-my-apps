@@ -41,32 +41,25 @@ export default function DashboardSection() {
         @media (max-width: 780px) {
           .kma-dashboard { margin-top: 48px; }
         }
-        /* originally 4155:193 — a single blurred glow sitting under the card; now wraps all
-           4 sides as an animated rainbow aura peeking out from behind the card's edges. */
+        /* originally 4155:193 -- a blurred glow behind the card that peeks out around its edges.
+           Palette is the Astra reference page's hero glow: warm orange (#ff7b39) on the left,
+           violet (#9355da) on the right, both soft radial ellipses, slowly breathing. */
         .kma-dashboard-shadow {
           position: absolute;
           inset: -64px;
           border-radius: 36px;
-          background-image: linear-gradient(120deg,
-            rgba(68, 255, 154, 0.38) 0%,
-            rgba(68, 176, 255, 0.38) 25%,
-            rgba(139, 68, 255, 0.38) 50%,
-            rgba(255, 102, 68, 0.38) 75%,
-            rgba(235, 255, 112, 0.38) 100%);
-          background-size: 300% 300%;
-          filter: blur(64px) hue-rotate(0deg);
-          opacity: 0.25;
-          animation: kma-glow-pan 8s ease-in-out infinite, kma-glow-hue 11s linear infinite;
+          background:
+            radial-gradient(ellipse 62% 86% at 22% 48%, rgba(255, 123, 57, 0.85), transparent),
+            radial-gradient(ellipse 62% 86% at 78% 48%, rgba(147, 85, 218, 0.9), transparent);
+          filter: blur(56px);
+          opacity: 0.8;
+          animation: kma-glow-breathe 9s ease-in-out infinite;
           pointer-events: none;
           z-index: 0;
         }
-        @keyframes kma-glow-pan {
-          0%, 100% { background-position: 0% 50%; }
-          50% { background-position: 100% 50%; }
-        }
-        @keyframes kma-glow-hue {
-          0% { filter: blur(64px) hue-rotate(0deg); }
-          100% { filter: blur(64px) hue-rotate(360deg); }
+        @keyframes kma-glow-breathe {
+          0%, 100% { opacity: 0.62; }
+          50% { opacity: 0.95; }
         }
         /* The side gutter around .kma-dashboard-card is exactly 16px below 780px, 32px from
            780px up to ~1298px, and only opens up past that — so the glow's inset is capped to
