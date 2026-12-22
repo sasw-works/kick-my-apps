@@ -79,8 +79,8 @@ export default function AudienceSection() {
           border: 0;
           box-sizing: border-box;
         }
-        .au-icon { position: relative; flex-shrink: 0; width: 88px; height: 88px; }
-        .au-icon img { display: block; width: 88px; height: 88px; object-fit: contain; }
+        .au-icon { position: relative; flex-shrink: 0; width: 113px; height: 113px; }
+        .au-icon img { display: block; width: 113px; height: 113px; object-fit: contain; }
         .au-card-title { font-size: 18px; line-height: 20px; font-weight: 400; color: ${c.title}; }
         .au-card-body { margin-top: 16px; font-size: 16px; line-height: 24px; font-weight: 400; color: ${c.body}; }
 
