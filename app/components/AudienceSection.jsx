@@ -45,8 +45,8 @@ export default function AudienceSection() {
   const { theme } = useTheme();
   const light = theme === "light";
   const c = light
-    ? { cardBg: "#eff1f4", cardBorder: "transparent", title: "#1a2b3b", body: "#757e90" }
-    : { cardBg: "#15181e", cardBorder: "transparent", title: "#ffffff", body: "#a1a1a1" };
+    ? { title: "#1a2b3b", body: "#757e90" }
+    : { title: "#ffffff", body: "#a1a1a1" };
   return (
     <section className="kma-audience" aria-label="Who it's for">
       <style>{`
@@ -75,9 +75,8 @@ export default function AudienceSection() {
           flex-direction: column;
           gap: 32px;
           padding: 28px;
-          background: ${c.cardBg};
-          border: 1px solid ${c.cardBorder};
-          border-radius: 12px;
+          background: none;
+          border: 0;
           box-sizing: border-box;
         }
         .au-icon { position: relative; flex-shrink: 0; width: 88px; height: 88px; }
